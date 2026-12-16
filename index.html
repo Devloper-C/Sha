@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* ============ Design tokens: مسافات وأحجام ونطاقات موحدة ============ */
+/* ============ Design tokens ============ */
 :root{
   --bg:#0c0709;
   --bg2:#150b10;
@@ -184,7 +184,7 @@ nav.scrolled{
 }
 .btn-ghost:hover{border-color:var(--gold);transform:translateY(-3px)}
 
-/* بتلات بحركة محسوبة وموحدة (بدون عشوائية) */
+/* بتلات بإيقاع ثابت ومحسوب */
 .petals{position:absolute;inset:0;z-index:2;pointer-events:none;transform-style:preserve-3d}
 .petal{
   position:absolute;top:0;
@@ -208,7 +208,7 @@ nav.scrolled{
 }
 @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,10px)}}
 
-/* ============ Sections: إيقاع موحد ============ */
+/* ============ Sections ============ */
 section{padding:var(--sp-7) 5vw;position:relative}
 .section-head{text-align:center;margin-bottom:var(--sp-5)}
 .kicker{
@@ -390,6 +390,111 @@ footer .f-logo{
 }
 footer a{color:var(--gold-light);text-decoration:none}
 footer p{margin-bottom:6px}
+
+/* ============ Admin ============ */
+.admin-overlay{
+  position:fixed;inset:0;z-index:500;
+  background:rgba(5,3,4,.82);backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:center;
+  padding:var(--sp-3);
+  overflow-y:auto;
+}
+.admin-overlay[hidden]{display:none}
+.admin-box{
+  direction:rtl;
+  width:100%;max-width:920px;
+  background:linear-gradient(160deg,#181016,var(--card-deep));
+  border:1px solid var(--line-strong);
+  border-radius:var(--radius-m);
+  box-shadow:var(--shadow-2);
+  font-family:'Amiri','Outfit',serif;
+  max-height:92vh;display:flex;flex-direction:column;
+}
+.admin-head{
+  display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);
+  padding:var(--sp-2) var(--sp-3);
+  border-bottom:1px solid var(--line);
+}
+.admin-head h2{
+  font-size:1.3rem;color:var(--gold-light);
+}
+.admin-close{
+  border:1px solid var(--line);background:transparent;color:var(--muted);
+  width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1rem;
+  transition:all .3s;
+}
+.admin-close:hover{color:var(--rose-light);border-color:var(--rose-light)}
+.admin-tabs{display:flex;gap:8px;padding:var(--sp-2) var(--sp-3) 0;flex-wrap:wrap}
+.admin-body{padding:var(--sp-3);overflow-y:auto}
+.admin-body[hidden]{display:none}
+.a-field{margin-bottom:var(--sp-2)}
+.a-field label{
+  display:block;font-size:.85rem;color:var(--gold-light);margin-bottom:6px;
+}
+.a-input,.a-select,.a-textarea{
+  width:100%;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--line);
+  border-radius:var(--radius-s);
+  color:var(--cream);
+  padding:10px 14px;
+  font-family:inherit;font-size:.95rem;
+  transition:border-color .3s;
+}
+.a-input:focus,.a-select:focus,.a-textarea:focus{outline:none;border-color:var(--gold)}
+.a-textarea{min-height:130px;font-family:monospace;font-size:.8rem;direction:ltr;text-align:left}
+.a-row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.a-row .a-field{flex:1;min-width:140px;margin-bottom:var(--sp-1)}
+.a-btn{
+  padding:10px 22px;border-radius:40px;border:1px solid var(--line);
+  background:transparent;color:var(--gold-light);cursor:pointer;
+  font-family:inherit;font-size:.9rem;font-weight:600;
+  transition:all .3s;
+}
+.a-btn:hover{border-color:var(--gold);background:rgba(212,162,78,.1)}
+.a-btn.primary{
+  background:linear-gradient(135deg,var(--gold-light),var(--gold));
+  color:#241505;border-color:transparent;
+  box-shadow:var(--shadow-gold);
+}
+.a-btn.danger{color:var(--rose-light);border-color:rgba(176,48,82,.4)}
+.a-btn.danger:hover{background:rgba(176,48,82,.15);border-color:var(--rose-light)}
+.a-btn:disabled{opacity:.4;cursor:not-allowed}
+.a-btn.small{padding:6px 14px;font-size:.8rem}
+.a-item{
+  border:1px solid var(--line);border-radius:var(--radius-s);
+  padding:var(--sp-2);margin-bottom:10px;
+  background:rgba(255,255,255,.02);
+}
+.a-item-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  cursor:pointer;
+}
+.a-item-head b{color:var(--cream);font-weight:600}
+.a-item-head .price-tag{color:var(--gold-light);font-size:.85rem}
+.a-item-body{margin-top:var(--sp-2);display:none}
+.a-item.open .a-item-body{display:block}
+.a-price-row{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.a-price-row .a-input{width:110px}
+.a-hint{color:var(--muted);font-size:.8rem;margin:var(--sp-1) 0}
+.a-msg{
+  padding:10px 16px;border-radius:var(--radius-s);font-size:.88rem;
+  margin-bottom:var(--sp-2);display:none;
+}
+.a-msg.show{display:block}
+.a-msg.ok{background:rgba(90,160,90,.12);border:1px solid rgba(90,160,90,.4);color:#a8d8a0}
+.a-msg.err{background:rgba(176,48,82,.12);border:1px solid rgba(176,48,82,.45);color:#e8a0b4}
+.a-login{text-align:center;padding:var(--sp-4)}
+.a-login .lock{font-size:2.2rem;margin-bottom:var(--sp-2)}
+.a-login p{color:var(--muted);font-size:.9rem;margin-bottom:var(--sp-3)}
+.a-login .a-input{max-width:320px;text-align:center}
+.admin-foot{
+  padding:var(--sp-2) var(--sp-3);
+  border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.admin-foot span{color:var(--muted);font-size:.78rem}
+.dirty-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--rose-light);margin-inline-start:6px;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -476,27 +581,18 @@ footer p{margin-bottom:6px}
     <div class="visit-card reveal">
       <div class="icon">📍</div>
       <h3 data-i18n="card_address">Adresse</h3>
-      <p>Bahnhofstraße 6<br>45879 Gelsenkirchen<br><span data-i18n="card_address_sub">Altstadt — Nahverkehr: Station Neumarkt</span></p>
+      <p id="addrText" style="white-space:pre-line"></p>
     </div>
     <div class="visit-card reveal">
       <div class="icon">🕐</div>
       <h3 data-i18n="card_hours">Öffnungszeiten</h3>
-      <ul>
-        <li><span data-i18n="day_mon">Montag</span><b>09:00 – 23:00</b></li>
-        <li><span data-i18n="day_tue_sat">Dienstag – Samstag</span><b>09:00 – 22:00</b></li>
-        <li><span data-i18n="day_sun">Sonntag</span><b>09:00 – 22:00</b></li>
-      </ul>
-      <p style="margin-top:10px" data-i18n="hours_note">Bestellungen täglich ab 13:00 · Abholung ab 11:00</p>
+      <ul id="hoursList"></ul>
+      <p id="hoursNote" style="margin-top:10px"></p>
     </div>
     <div class="visit-card reveal">
       <div class="icon">🛵</div>
       <h3 data-i18n="card_order">Online bestellen</h3>
-      <div class="order-links">
-        <a href="https://shahbarose.de" target="_blank" rel="noopener noreferrer">shahbarose.de <span>→</span></a>
-        <a href="https://www.lieferando.de/speisekarte/shahba-rose-gelsenkirchen" target="_blank" rel="noopener noreferrer">Lieferando <span>→</span></a>
-        <a href="https://www.ubereats.com/de/store/shahba-rose/PuwAgQilVpK1OPR3pQEBvg" target="_blank" rel="noopener noreferrer">Uber Eats <span>→</span></a>
-        <a href="https://wolt.com/en/deu/gelsenkirchen/restaurant/shahba-rose-arabisches-restaurant" target="_blank" rel="noopener noreferrer">Wolt <span>→</span></a>
-      </div>
+      <div class="order-links" id="orderLinks"></div>
     </div>
   </div>
 </section>
@@ -507,6 +603,117 @@ footer p{margin-bottom:6px}
   <p style="margin-top:10px;opacity:.6">© <span id="year"></span> Shahba Rose — <span data-i18n="footer_note">with love from Gelsenkirchen</span></p>
 </footer>
 
+<!-- ============ لوحة التحكم ============ -->
+<div class="admin-overlay" id="adminOverlay" hidden>
+  <div class="admin-box" role="dialog" aria-modal="true" aria-label="لوحة التحكم">
+
+    <div class="admin-head">
+      <h2>🔒 لوحة تحكم شهبا روز</h2>
+      <button class="admin-close" id="adminClose" type="button" aria-label="إغلاق">✕</button>
+    </div>
+
+    <div id="adminLogin" class="a-login">
+      <div class="lock">🔐</div>
+      <p>هذه المنطقة مخصصة لإدارة المطعم. أدخل كلمة السر للمتابعة.</p>
+      <input class="a-input" id="adminPass" type="password" placeholder="كلمة السر" autocomplete="current-password">
+      <div class="a-msg" id="loginMsg" style="max-width:340px;margin:14px auto 0"></div>
+      <div style="margin-top:14px">
+        <button class="a-btn primary" id="adminLoginBtn" type="button">دخول</button>
+      </div>
+    </div>
+
+    <div id="adminPanel" hidden>
+      <div class="admin-tabs">
+        <button class="tab active" data-atab="menuTab" type="button">🍔 المنيو</button>
+        <button class="tab" data-atab="settingsTab" type="button">⚙️ الإعدادات</button>
+        <button class="tab" data-atab="backupTab" type="button">💾 نسخ احتياطي</button>
+      </div>
+
+      <div class="admin-body" id="menuTab">
+        <div class="a-row">
+          <div class="a-field">
+            <label>القسم</label>
+            <select class="a-select" id="catSelect"></select>
+          </div>
+          <button class="a-btn" id="addCatBtn" type="button">＋ قسم جديد</button>
+          <button class="a-btn danger" id="delCatBtn" type="button">حذف القسم</button>
+        </div>
+        <div class="a-row">
+          <div class="a-field">
+            <label>اسم القسم (ألماني)</label>
+            <input class="a-input" id="catDe" type="text">
+          </div>
+          <div class="a-field">
+            <label>اسم القسم (عربي)</label>
+            <input class="a-input" id="catAr" type="text">
+          </div>
+        </div>
+        <hr style="border:none;border-top:1px solid var(--line);margin:16px 0">
+        <div id="itemList"></div>
+        <button class="a-btn" id="addItemBtn" type="button">＋ إضافة صنف</button>
+      </div>
+
+      <div class="admin-body" id="settingsTab" hidden>
+        <h3 style="color:var(--gold-light);margin-bottom:12px">📍 العنوان</h3>
+        <div class="a-row">
+          <div class="a-field"><label>السطر الأول</label><input class="a-input" id="setAddr1" type="text"></div>
+          <div class="a-field"><label>السطر الثاني</label><input class="a-input" id="setAddr2" type="text"></div>
+        </div>
+        <div class="a-row">
+          <div class="a-field"><label>ملاحظة (ألماني)</label><input class="a-input" id="setAddrSubDe" type="text"></div>
+          <div class="a-field"><label>ملاحظة (عربي)</label><input class="a-input" id="setAddrSubAr" type="text"></div>
+        </div>
+
+        <h3 style="color:var(--gold-light);margin:20px 0 12px">🕐 ساعات العمل</h3>
+        <div id="hoursEditor"></div>
+        <button class="a-btn small" id="addHoursBtn" type="button">＋ صف جديد</button>
+
+        <div class="a-row" style="margin-top:16px">
+          <div class="a-field"><label>ملاحظة الطلبات (ألماني)</label><input class="a-input" id="setHoursNoteDe" type="text"></div>
+          <div class="a-field"><label>ملاحظة الطلبات (عربي)</label><input class="a-input" id="setHoursNoteAr" type="text"></div>
+        </div>
+
+        <h3 style="color:var(--gold-light);margin:20px 0 12px">🛵 روابط الطلب الأونلاين</h3>
+        <div id="linksEditor"></div>
+        <button class="a-btn small" id="addLinkBtn" type="button">＋ رابط جديد</button>
+        <p class="a-hint">الروابط يجب أن تبدأ بـ https:// وإلا يتم تجاهلها.</p>
+
+        <h3 style="color:var(--gold-light);margin:20px 0 12px">🔑 كلمة السر</h3>
+        <div class="a-row">
+          <div class="a-field"><label>كلمة سر جديدة</label><input class="a-input" id="newPass" type="password" autocomplete="new-password"></div>
+          <button class="a-btn" id="changePassBtn" type="button">تغيير</button>
+        </div>
+      </div>
+
+      <div class="admin-body" id="backupTab" hidden>
+        <h3 style="color:var(--gold-light);margin-bottom:12px">📤 تصدير</h3>
+        <p class="a-hint">انسخ هذا النص واحفظه في ملف — أو نزّله مباشرة.</p>
+        <textarea class="a-textarea" id="exportArea" readonly></textarea>
+        <div class="a-row" style="margin-top:10px">
+          <button class="a-btn" id="copyExportBtn" type="button">📋 نسخ</button>
+          <button class="a-btn" id="downloadExportBtn" type="button">⬇️ تنزيل ملف JSON</button>
+        </div>
+
+        <h3 style="color:var(--gold-light);margin:24px 0 12px">📥 استيراد</h3>
+        <p class="a-hint">الصق نسخة JSON صالحة ثم اضغط استيراد. سيتم فحص البنية قبل التطبيق.</p>
+        <textarea class="a-textarea" id="importArea" placeholder='{"menu":[...],"settings":{...}}'></textarea>
+        <div class="a-row" style="margin-top:10px">
+          <button class="a-btn" id="importBtn" type="button">استيراد</button>
+          <button class="a-btn danger" id="resetBtn" type="button">↺ استعادة البيانات الافتراضية</button>
+        </div>
+      </div>
+
+      <div class="admin-foot">
+        <span id="adminStatus">التعديلات تظهر مباشرة على الموقع</span>
+        <div>
+          <button class="a-btn danger small" id="adminLogout" type="button">خروج</button>
+          <button class="a-btn primary small" id="adminSave" type="button" disabled>حفظ التغييرات</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
 <script>
 'use strict';
 
@@ -527,11 +734,7 @@ var I18N = {
     menu_note_1:'Alle Angaben ohne Gewähr — es gilt die Speisekarte im Restaurant. Online bestellen auf',
     band_quote:'„Hier, im Schatten der Rosen, entfaltet sich eine kulinarische Reise, so alt und ehrwürdig wie die arabischen Traditionen selbst.“',
     visit_kicker:'Kontakt & Öffnungszeiten', visit_title:'Besuchen Sie uns',
-    card_address:'Adresse', card_address_sub:'Altstadt — Nahverkehr: Station Neumarkt',
-    card_hours:'Öffnungszeiten',
-    day_mon:'Montag', day_tue_sat:'Dienstag – Samstag', day_sun:'Sonntag',
-    hours_note:'Bestellungen täglich ab 13:00 · Abholung ab 11:00',
-    card_order:'Online bestellen',
+    card_address:'Adresse', card_hours:'Öffnungszeiten', card_order:'Online bestellen',
     footer_note:'with love from Gelsenkirchen'
   },
   ar: {
@@ -549,18 +752,13 @@ var I18N = {
     menu_note_1:'جميع المعلومات لأغراض التعريف فقط، والمعتمدة هي قائمة المطعم. اطلب أونلاين على',
     band_quote:'«هنا، تحت ظل الورود، تتكشف رحلة ذوق عريقة مثل التقاليد العربية نفسها.»',
     visit_kicker:'التواصل وساعات العمل', visit_title:'زورونا',
-    card_address:'العنوان', card_address_sub:'وسط المدينة — أقرب محطة مواصلات: Neumarkt',
-    card_hours:'ساعات العمل',
-    day_mon:'الاثنين', day_tue_sat:'الثلاثاء – السبت', day_sun:'الأحد',
-    hours_note:'الطلبات يومياً من 1:00 ظهراً · الاستلام من 11:00 صباحاً',
-    card_order:'اطلب أونلاين',
+    card_address:'العنوان', card_hours:'ساعات العمل', card_order:'اطلب أونلاين',
     footer_note:'بكل حب من غيلسنكيرشن'
   }
 };
 
-/* ============ المنيو (مصدر: shahbarose.de) ============ */
-/* p: مصفوفة {v:السعر, de:الحجم, ar:الحجم} */
-var MENU = [
+/* ============ البيانات الافتراضية (المصدر: shahbarose.de) ============ */
+var DEFAULT_MENU = [
   { key:'shawarma', de:'Shawarma', ar:'الشاورما', items:[
     {de:'Shawarma Hähnchen', ar:'شاورما دجاج', dd:'mit Knoblauchsauce und sauren Gurken', ad:'مع صوص الثوم والمخلل', p:[{v:'6,00',de:'Normal',ar:'عادي'}]},
     {de:'Shawarma Baguette', ar:'شاورما باغيت', dd:'mit Knoblauchsauce und sauren Gurken', ad:'مع صوص الثوم والمخلل', p:[{v:'7,50',de:'Normal',ar:'عادي'}]},
@@ -649,7 +847,24 @@ var MENU = [
   ]}
 ];
 
-/* بتلات بمواضع وإيقاع ثابتة ومحسوبة — بدون عشوائية */
+var DEFAULT_SETTINGS = {
+  address:{ line1:'Bahnhofstraße 6', line2:'45879 Gelsenkirchen',
+    sub:{ de:'Altstadt — Nahverkehr: Station Neumarkt', ar:'وسط المدينة — أقرب محطة مواصلات: Neumarkt' } },
+  hours:[
+    {de:'Montag', ar:'الاثنين', time:'09:00 – 23:00'},
+    {de:'Dienstag – Samstag', ar:'الثلاثاء – السبت', time:'09:00 – 22:00'},
+    {de:'Sonntag', ar:'الأحد', time:'09:00 – 22:00'}
+  ],
+  hoursNote:{ de:'Bestellungen täglich ab 13:00 · Abholung ab 11:00', ar:'الطلبات يومياً من 1:00 ظهراً · الاستلام من 11:00 صباحاً' },
+  links:[
+    {label:'shahbarose.de', url:'https://shahbarose.de'},
+    {label:'Lieferando', url:'https://www.lieferando.de/speisekarte/shahba-rose-gelsenkirchen'},
+    {label:'Uber Eats', url:'https://www.ubereats.com/de/store/shahba-rose/PuwAgQilVpK1OPR3pQEBvg'},
+    {label:'Wolt', url:'https://wolt.com/en/deu/gelsenkirchen/restaurant/shahba-rose-arabisches-restaurant'}
+  ]
+};
+
+/* بتلات بإيقاع ثابت ومحسوب */
 var PETALS = [
   {l:6,  d:0.0,  t:11, s:0.9, g:0}, {l:14, d:1.8, t:13, s:0.7, g:1},
   {l:22, d:3.4, t:10, s:1.1, g:0}, {l:30, d:0.9, t:14, s:0.8, g:1},
@@ -670,7 +885,6 @@ try {
 
 function t(key){ return I18N[currentLang][key]; }
 
-/* ============ بناء DOM آمن: textContent فقط، بدون innerHTML للمحتوى الديناميكي ============ */
 function el(tag, cls, text){
   var node = document.createElement(tag);
   if (cls) node.className = cls;
@@ -678,13 +892,99 @@ function el(tag, cls, text){
   return node;
 }
 
+function deepCopy(obj){ return JSON.parse(JSON.stringify(obj)); }
+
+/* ============ التحقق من بنية البيانات المستوردة ============ */
+function str(v, max){
+  if (typeof v !== 'string') return null;
+  if (v.length > (max || 300)) return null;
+  return v;
+}
+function validateMenu(m){
+  if (!Array.isArray(m) || m.length === 0 || m.length > 40) return false;
+  var seenKeys = {};
+  for (var i = 0; i < m.length; i++){
+    var c = m[i];
+    if (!c || typeof c !== 'object') return false;
+    var k = str(c.key, 40), de = str(c.de, 80), ar = str(c.ar, 80);
+    if (!k || !de || !ar || seenKeys[k] || !Array.isArray(c.items) || c.items.length > 200) return false;
+    seenKeys[k] = true;
+    for (var j = 0; j < c.items.length; j++){
+      var it = c.items[j];
+      if (!it || typeof it !== 'object') return false;
+      if (str(it.de, 150) === null || str(it.ar, 150) === null) return false;
+      if (str(it.dd, 400) === null || str(it.ad, 400) === null) return false;
+      if (!Array.isArray(it.p) || it.p.length === 0 || it.p.length > 6) return false;
+      for (var x = 0; x < it.p.length; x++){
+        var pr = it.p[x];
+        if (!pr || typeof pr !== 'object') return false;
+        if (str(pr.v, 12) === null || str(pr.de, 40) === null || str(pr.ar, 40) === null) return false;
+      }
+    }
+  }
+  return true;
+}
+function validateSettings(s){
+  if (!s || typeof s !== 'object') return false;
+  if (!s.address || str(s.address.line1, 120) === null || str(s.address.line2, 120) === null) return false;
+  if (!s.address.sub || str(s.address.sub.de, 200) === null || str(s.address.sub.ar, 200) === null) return false;
+  if (!Array.isArray(s.hours) || s.hours.length === 0 || s.hours.length > 10) return false;
+  for (var i = 0; i < s.hours.length; i++){
+    var h = s.hours[i];
+    if (!h || str(h.de, 60) === null || str(h.ar, 60) === null || str(h.time, 40) === null) return false;
+  }
+  if (!s.hoursNote || str(s.hoursNote.de, 200) === null || str(s.hoursNote.ar, 200) === null) return false;
+  if (!Array.isArray(s.links) || s.links.length > 10) return false;
+  for (var j = 0; j < s.links.length; j++){
+    var l = s.links[j];
+    if (!l || str(l.label, 80) === null || str(l.url, 400) === null) return false;
+    if (!/^https:\/\//.test(l.url)) return false;
+  }
+  return true;
+}
+
+/* ============ الحالة ============ */
+var state = { menu: deepCopy(DEFAULT_MENU), settings: deepCopy(DEFAULT_SETTINGS) };
+var dirty = false;
+
+function loadState(){
+  try {
+    var raw = localStorage.getItem('shahba-data');
+    if (!raw) return;
+    var parsed = JSON.parse(raw);
+    if (parsed && validateMenu(parsed.menu) && validateSettings(parsed.settings)){
+      state.menu = parsed.menu;
+      state.settings = parsed.settings;
+    }
+  } catch (e) { /* بيانات غير صالحة — تُتجاهل */ }
+}
+function persistState(){
+  try {
+    localStorage.setItem('shahba-data', JSON.stringify(state));
+    return true;
+  } catch (e) { return false; }
+}
+function markDirty(){
+  dirty = true;
+  document.getElementById('adminSave').disabled = false;
+  document.getElementById('adminStatus').innerHTML = 'لديك تعديلات غير محفوظة <span class="dirty-dot"></span>';
+}
+
 var tabsEl = document.getElementById('tabs');
 var gridEl = document.getElementById('menuGrid');
-var activeKey = MENU[0].key;
+var activeKey = null;
+
+function currentCat(){
+  for (var i = 0; i < state.menu.length; i++){
+    if (state.menu[i].key === activeKey) return state.menu[i];
+  }
+  return state.menu[0];
+}
 
 function renderTabs(){
+  if (!activeKey || !currentCat()) activeKey = state.menu[0].key;
   tabsEl.textContent = '';
-  MENU.forEach(function(cat){
+  state.menu.forEach(function(cat){
     var b = el('button', 'tab' + (cat.key === activeKey ? ' active' : ''));
     b.type = 'button';
     b.setAttribute('role', 'tab');
@@ -697,14 +997,14 @@ function renderTabs(){
 
 function renderMenu(){
   gridEl.textContent = '';
-  var cat = MENU.filter(function(c){ return c.key === activeKey; })[0];
+  var cat = currentCat();
+  if (!cat) return;
   cat.items.forEach(function(item, i){
     var card = el('article', 'dish');
     card.style.animationDelay = (i * 0.05) + 's';
 
     var top = el('div', 'dish-top');
-    var h3 = el('h3', null, currentLang === 'ar' ? item.ar : item.de);
-    top.appendChild(h3);
+    top.appendChild(el('h3', null, currentLang === 'ar' ? item.ar : item.de));
     card.appendChild(top);
 
     var desc = currentLang === 'ar' ? item.ad : item.dd;
@@ -713,8 +1013,7 @@ function renderMenu(){
     var priceRow = el('div', 'price');
     item.p.forEach(function(pr){
       var pill = el('span', 'pill', pr.v + ' €');
-      var size = el('small', null, currentLang === 'ar' ? pr.ar : pr.de);
-      pill.appendChild(size);
+      pill.appendChild(el('small', null, currentLang === 'ar' ? pr.ar : pr.de));
       priceRow.appendChild(pill);
     });
     card.appendChild(priceRow);
@@ -733,6 +1032,35 @@ function renderMenu(){
   });
 }
 
+/* ============ قسم الزيارة من الإعدادات ============ */
+function renderVisit(){
+  var s = state.settings;
+  document.getElementById('addrText').textContent =
+    s.address.line1 + '\n' + s.address.line2 + '\n' + (currentLang === 'ar' ? s.address.sub.ar : s.address.sub.de);
+
+  var list = document.getElementById('hoursList');
+  list.textContent = '';
+  s.hours.forEach(function(h){
+    var li = el('li');
+    li.appendChild(el('span', null, currentLang === 'ar' ? h.ar : h.de));
+    li.appendChild(el('b', null, h.time));
+    list.appendChild(li);
+  });
+  document.getElementById('hoursNote').textContent = currentLang === 'ar' ? s.hoursNote.ar : s.hoursNote.de;
+
+  var links = document.getElementById('orderLinks');
+  links.textContent = '';
+  s.links.forEach(function(l){
+    if (!/^https:\/\//.test(l.url)) return;
+    var a = el('a', null, l.label + ' ');
+    a.href = l.url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.appendChild(el('span', null, '→'));
+    links.appendChild(a);
+  });
+}
+
 /* ============ اللغة ============ */
 var langBtn = document.getElementById('langBtn');
 
@@ -740,11 +1068,11 @@ function applyI18n(){
   document.documentElement.lang = currentLang;
   document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
   document.querySelectorAll('[data-i18n]').forEach(function(node){
-    var key = node.getAttribute('data-i18n');
-    var val = I18N[currentLang][key];
-    if (val) node.innerHTML = val; /* نصوص مترجمة ثابتة من I18N فقط — لا مدخلات خارجية */
+    var val = I18N[currentLang][node.getAttribute('data-i18n')];
+    if (val) node.innerHTML = val;
   });
   langBtn.textContent = currentLang === 'ar' ? 'Deutsch' : 'عربي';
+  renderVisit();
   renderTabs();
   renderMenu();
 }
@@ -767,7 +1095,7 @@ PETALS.forEach(function(cfg){
   petalsEl.appendChild(p);
 });
 
-/* ============ باراليكس ثلاثي الأبعاد ============ */
+/* ============ باراليكس + نافبار + ظهور ============ */
 var heroInner = document.getElementById('heroInner');
 window.addEventListener('mousemove', function(e){
   var x = (e.clientX / window.innerWidth) - 0.5;
@@ -775,7 +1103,6 @@ window.addEventListener('mousemove', function(e){
   heroInner.style.transform = 'rotateY(' + (x * 6) + 'deg) rotateX(' + (-y * 4) + 'deg)';
 });
 
-/* ============ حالة النافبار + الظهور عند التمرير ============ */
 var nav = document.getElementById('nav');
 window.addEventListener('scroll', function(){
   nav.classList.toggle('scrolled', window.scrollY > 40);
@@ -792,6 +1119,454 @@ var io = new IntersectionObserver(function(entries){
 document.querySelectorAll('.reveal').forEach(function(node){ io.observe(node); });
 
 document.getElementById('year').textContent = String(new Date().getFullYear());
+
+/* ================================================================
+   لوحة التحكم
+   ================================================================ */
+var ADMIN_DEFAULT_PASSWORD = 'shahba-rose-2025';
+var LOCK_KEY = 'shahba-admin-lock';
+var HASH_KEY = 'shahba-admin-hash';
+var MAX_ATTEMPTS = 5;
+var LOCK_MS = 5 * 60 * 1000;
+
+var overlay = document.getElementById('adminOverlay');
+var loginView = document.getElementById('adminLogin');
+var panelView = document.getElementById('adminPanel');
+var loginMsg = document.getElementById('loginMsg');
+var attempts = 0;
+
+function sha256(text){
+  if (!(window.crypto && window.crypto.subtle)) return Promise.resolve(null);
+  var bytes = new TextEncoder().encode(text);
+  return window.crypto.subtle.digest('SHA-256', bytes).then(function(buf){
+    return Array.prototype.map.call(new Uint8Array(buf), function(b){
+      return ('0' + b.toString(16)).slice(-2);
+    }).join('');
+  });
+}
+
+function showMsg(node, text, ok){
+  node.textContent = text;
+  node.className = 'a-msg show ' + (ok ? 'ok' : 'err');
+  setTimeout(function(){ node.className = 'a-msg'; }, 4000);
+}
+
+function openAdmin(){
+  overlay.hidden = false;
+  document.body.style.overflow = 'hidden';
+  loginView.hidden = false;
+  panelView.hidden = true;
+  attempts = 0;
+  refreshExport();
+}
+
+function closeAdmin(){
+  overlay.hidden = true;
+  document.body.style.overflow = '';
+  if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+}
+
+document.getElementById('adminClose').addEventListener('click', closeAdmin);
+overlay.addEventListener('click', function(e){ if (e.target === overlay) closeAdmin(); });
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape' && !overlay.hidden) closeAdmin();
+  if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')){ e.preventDefault(); openAdmin(); }
+});
+window.addEventListener('hashchange', function(){ if (location.hash === '#admin') openAdmin(); });
+if (location.hash === '#admin') openAdmin();
+
+/* --- تسجيل الدخول مع قفل بعد محاولات فاشلة --- */
+function lockInfo(){
+  try {
+    var raw = localStorage.getItem(LOCK_KEY);
+    if (!raw) return null;
+    var until = parseInt(raw, 10);
+    if (isNaN(until) || Date.now() >= until) { localStorage.removeItem(LOCK_KEY); return null; }
+    return until;
+  } catch (e) { return null; }
+}
+
+function tryLogin(){
+  var passInput = document.getElementById('adminPass');
+  var lockUntil = lockInfo();
+  if (lockUntil){
+    var mins = Math.ceil((lockUntil - Date.now()) / 60000);
+    showMsg(loginMsg, 'تم القفل مؤقتاً — حاول بعد ' + mins + ' دقيقة', false);
+    return;
+  }
+  var pass = passInput.value;
+  if (!pass) return;
+  passInput.value = '';
+  sha256(pass).then(function(h){
+    var storedHash = null;
+    try { storedHash = localStorage.getItem(HASH_KEY); } catch (e) {}
+    if (h === null){
+      if (pass === ADMIN_DEFAULT_PASSWORD) grantAccess();
+      else failLogin();
+      return;
+    }
+    sha256(ADMIN_DEFAULT_PASSWORD).then(function(defaultHash){
+      if (h === storedHash || h === defaultHash) grantAccess();
+      else failLogin();
+    });
+  });
+}
+
+function failLogin(){
+  attempts++;
+  if (attempts >= MAX_ATTEMPTS){
+    try { localStorage.setItem(LOCK_KEY, String(Date.now() + LOCK_MS)); } catch (e) {}
+    showMsg(loginMsg, 'محاولات كثيرة خاطئة — القفل مؤقت لمدة 5 دقائق', false);
+  } else {
+    showMsg(loginMsg, 'كلمة السر غير صحيحة — باقي ' + (MAX_ATTEMPTS - attempts) + ' محاولات', false);
+  }
+}
+
+function grantAccess(){
+  loginView.hidden = true;
+  panelView.hidden = false;
+  loginMsg.className = 'a-msg';
+  attempts = 0;
+  renderAdmin();
+}
+document.getElementById('adminLoginBtn').addEventListener('click', tryLogin);
+document.getElementById('adminPass').addEventListener('keydown', function(e){ if (e.key === 'Enter') tryLogin(); });
+
+document.getElementById('adminLogout').addEventListener('click', function(){
+  if (dirty) saveAll();
+  closeAdmin();
+});
+
+/* --- تبويبات اللوحة --- */
+var aTabs = document.querySelectorAll('[data-atab]');
+aTabs.forEach(function(btn){
+  btn.addEventListener('click', function(){
+    aTabs.forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    ['menuTab','settingsTab','backupTab'].forEach(function(id){
+      document.getElementById(id).hidden = (id !== btn.getAttribute('data-atab'));
+    });
+    if (btn.getAttribute('data-atab') === 'backupTab') refreshExport();
+  });
+});
+
+/* --- محرر المنيو --- */
+var adminCatIndex = 0;
+
+function renderAdminMenu(){
+  var catSelect = document.getElementById('catSelect');
+  catSelect.textContent = '';
+  state.menu.forEach(function(cat, i){
+    var opt = el('option', null, cat.ar + ' / ' + cat.de);
+    opt.value = String(i);
+    catSelect.appendChild(opt);
+  });
+  if (adminCatIndex >= state.menu.length) adminCatIndex = 0;
+  catSelect.value = String(adminCatIndex);
+
+  var cat = state.menu[adminCatIndex];
+  document.getElementById('catDe').value = cat.de;
+  document.getElementById('catAr').value = cat.ar;
+
+  var list = document.getElementById('itemList');
+  list.textContent = '';
+  cat.items.forEach(function(item, idx){
+    var box = el('div', 'a-item');
+    var head = el('div', 'a-item-head');
+    head.appendChild(el('b', null, item.ar + ' — ' + item.de));
+    var prices = item.p.map(function(p){ return p.v + '€'; }).join(' · ');
+    head.appendChild(el('span', 'price-tag', prices));
+    box.appendChild(head);
+
+    var body = el('div', 'a-item-body');
+    var r1 = el('div', 'a-row');
+    r1.appendChild(mkField('الاسم (ألماني)', item.de, function(v){ item.de = v; }));
+    r1.appendChild(mkField('الاسم (عربي)', item.ar, function(v){ item.ar = v; }));
+    body.appendChild(r1);
+    var r2 = el('div', 'a-row');
+    r2.appendChild(mkField('الوصف (ألماني)', item.dd, function(v){ item.dd = v; }));
+    r2.appendChild(mkField('الوصف (عربي)', item.ad, function(v){ item.ad = v; }));
+    body.appendChild(r2);
+
+    var priceWrap = el('div');
+    item.p.forEach(function(pr, pi){
+      mkPriceRow(item, pi, priceWrap);
+    });
+    body.appendChild(priceWrap);
+
+    var actions = el('div', 'a-row');
+    var addPrice = el('button', 'a-btn small', '＋ حجم/سعر');
+    addPrice.type = 'button';
+    addPrice.addEventListener('click', function(){
+      if (item.p.length >= 6) return;
+      item.p.push({ v:'0,00', de:'Normal', ar:'عادي' });
+      markDirty(); renderAdminMenu(); renderTabs(); renderMenu();
+    });
+    actions.appendChild(addPrice);
+
+    var delItem = el('button', 'a-btn small danger', '🗑 حذف الصنف');
+    delItem.type = 'button';
+    delItem.addEventListener('click', function(){
+      cat.items.splice(idx, 1);
+      markDirty(); renderAdminMenu(); renderTabs(); renderMenu();
+    });
+    actions.appendChild(delItem);
+    body.appendChild(actions);
+
+    box.appendChild(body);
+    head.addEventListener('click', function(){ box.classList.toggle('open'); });
+    list.appendChild(box);
+  });
+}
+
+function mkField(label, value, onEdit){
+  var wrap = el('div', 'a-field');
+  wrap.appendChild(el('label', null, label));
+  var input = el('input', 'a-input');
+  input.type = 'text';
+  input.value = value;
+  input.maxLength = 300;
+  input.addEventListener('input', function(){ onEdit(input.value); markDirty(); });
+  wrap.appendChild(input);
+  return wrap;
+}
+
+function mkPriceRow(item, pi, wrap){
+  var pr = item.p[pi];
+  var row = el('div', 'a-price-row');
+  function priceInput(placeholder, value, onEdit){
+    var input = el('input', 'a-input');
+    input.type = 'text';
+    input.placeholder = placeholder;
+    input.value = value;
+    input.maxLength = 40;
+    input.addEventListener('input', function(){ onEdit(input.value); markDirty(); });
+    return input;
+  }
+  row.appendChild(priceInput('السعر', pr.v, function(v){
+    pr.v = v.replace(/[^\d,.\s€]/g, '').slice(0, 12);
+  }));
+  row.appendChild(priceInput('الحجم (ألماني)', pr.de, function(v){ pr.de = v; }));
+  row.appendChild(priceInput('الحجم (عربي)', pr.ar, function(v){ pr.ar = v; }));
+  var del = el('button', 'a-btn small danger', '✕');
+  del.type = 'button';
+  del.addEventListener('click', function(){
+    if (item.p.length <= 1) return;
+    item.p.splice(pi, 1);
+    markDirty(); renderAdminMenu(); renderTabs(); renderMenu();
+  });
+  wrap.appendChild(row);
+  return row;
+}
+
+document.getElementById('catSelect').addEventListener('change', function(e){
+  adminCatIndex = parseInt(e.target.value, 10) || 0;
+  renderAdminMenu();
+});
+document.getElementById('catDe').addEventListener('input', function(e){
+  state.menu[adminCatIndex].de = e.target.value;
+  markDirty(); renderTabs(); renderMenu();
+});
+document.getElementById('catAr').addEventListener('input', function(e){
+  state.menu[adminCatIndex].ar = e.target.value;
+  markDirty(); renderTabs(); renderMenu();
+});
+document.getElementById('addItemBtn').addEventListener('click', function(){
+  state.menu[adminCatIndex].items.push({ de:'Gericht neu', ar:'صنف جديد', dd:'', ad:'', p:[{v:'0,00',de:'Normal',ar:'عادي'}] });
+  markDirty(); renderAdminMenu(); renderTabs(); renderMenu();
+});
+document.getElementById('addCatBtn').addEventListener('click', function(){
+  var n = state.menu.length + 1;
+  state.menu.push({ key:'cat' + Date.now(), de:'Kategorie ' + n, ar:'قسم ' + n, items:[] });
+  adminCatIndex = state.menu.length - 1;
+  markDirty(); renderAdminMenu(); renderTabs(); renderMenu();
+});
+document.getElementById('delCatBtn').addEventListener('click', function(){
+  if (state.menu.length <= 1) return;
+  state.menu.splice(adminCatIndex, 1);
+  adminCatIndex = 0;
+  markDirty(); renderAdminMenu(); renderTabs(); renderMenu();
+});
+
+/* --- محرر الإعدادات --- */
+function bindInput(id, get, set){
+  var node = document.getElementById(id);
+  node.value = get();
+  node.addEventListener('input', function(){ set(node.value); markDirty(); renderVisit(); });
+}
+
+function renderAdminSettings(){
+  var s = state.settings;
+  bindInput('setAddr1', function(){ return s.address.line1; }, function(v){ s.address.line1 = v; });
+  bindInput('setAddr2', function(){ return s.address.line2; }, function(v){ s.address.line2 = v; });
+  bindInput('setAddrSubDe', function(){ return s.address.sub.de; }, function(v){ s.address.sub.de = v; });
+  bindInput('setAddrSubAr', function(){ return s.address.sub.ar; }, function(v){ s.address.sub.ar = v; });
+  bindInput('setHoursNoteDe', function(){ return s.hoursNote.de; }, function(v){ s.hoursNote.de = v; });
+  bindInput('setHoursNoteAr', function(){ return s.hoursNote.ar; }, function(v){ s.hoursNote.ar = v; });
+
+  var he = document.getElementById('hoursEditor');
+  he.textContent = '';
+  s.hours.forEach(function(h, i){
+    he.appendChild(mkTripleRow(h,
+      function(){ s.hours.splice(i, 1); markDirty(); renderAdminSettings(); renderVisit(); }, true));
+  });
+
+  var le = document.getElementById('linksEditor');
+  le.textContent = '';
+  s.links.forEach(function(l, i){
+    le.appendChild(mkLinkRow(l, function(){ s.links.splice(i, 1); markDirty(); renderAdminSettings(); renderVisit(); }));
+  });
+}
+
+function mkTripleRow(obj, onDelete, withTime){
+  var row = el('div', 'a-row');
+  row.appendChild(mkField('ألماني', obj.de, function(v){ obj.de = v; }));
+  row.appendChild(mkField('عربي', obj.ar, function(v){ obj.ar = v; }));
+  if (withTime){
+    var tf = el('div', 'a-field');
+    tf.appendChild(el('label', null, 'الوقت'));
+    var ti = el('input', 'a-input');
+    ti.type = 'text'; ti.value = obj.time; ti.maxLength = 40;
+    ti.addEventListener('input', function(){ obj.time = ti.value; markDirty(); renderVisit(); });
+    tf.appendChild(ti);
+    row.appendChild(tf);
+  }
+  var del = el('button', 'a-btn small danger', '✕');
+  del.type = 'button';
+  del.addEventListener('click', onDelete);
+  row.appendChild(del);
+  return row;
+}
+
+function mkLinkRow(link, onDelete){
+  var row = el('div', 'a-row');
+  var lf = el('div', 'a-field');
+  lf.appendChild(el('label', null, 'الاسم'));
+  var li = el('input', 'a-input');
+  li.type = 'text'; li.value = link.label; li.maxLength = 80;
+  li.addEventListener('input', function(){ link.label = li.value; markDirty(); renderVisit(); });
+  lf.appendChild(li);
+  row.appendChild(lf);
+
+  var uf = el('div', 'a-field');
+  uf.appendChild(el('label', null, 'الرابط (https://)'));
+  var ui = el('input', 'a-input');
+  ui.type = 'url'; ui.value = link.url; ui.maxLength = 400; ui.dir = 'ltr';
+  ui.addEventListener('input', function(){ link.url = ui.value; markDirty(); renderVisit(); });
+  uf.appendChild(ui);
+  row.appendChild(uf);
+
+  var del = el('button', 'a-btn small danger', '✕');
+  del.type = 'button';
+  del.addEventListener('click', onDelete);
+  row.appendChild(del);
+  return row;
+}
+
+document.getElementById('addHoursBtn').addEventListener('click', function(){
+  state.settings.hours.push({ de:'Tag', ar:'يوم', time:'09:00 – 22:00' });
+  markDirty(); renderAdminSettings(); renderVisit();
+});
+document.getElementById('addLinkBtn').addEventListener('click', function(){
+  state.settings.links.push({ label:'رابط جديد', url:'https://' });
+  markDirty(); renderAdminSettings(); renderVisit();
+});
+document.getElementById('changePassBtn').addEventListener('click', function(){
+  var np = document.getElementById('newPass').value;
+  var status = document.getElementById('adminStatus');
+  if (np.length < 6){ status.textContent = 'كلمة السر قصيرة — 6 أحرف على الأقل'; return; }
+  sha256(np).then(function(h){
+    if (h === null){ status.textContent = 'تغيير كلمة السر غير متاح في هذه البيئة'; return; }
+    try {
+      localStorage.setItem(HASH_KEY, h);
+      document.getElementById('newPass').value = '';
+      status.textContent = 'تم تغيير كلمة السر ✓';
+    } catch (e) { status.textContent = 'تعذر الحفظ في هذا المتصفح'; }
+  });
+});
+
+/* --- حفظ / نسخ احتياطي --- */
+function refreshExport(){
+  document.getElementById('exportArea').value = JSON.stringify(state, null, 2);
+}
+function saveAll(){
+  if (!validateMenu(state.menu) || !validateSettings(state.settings)){
+    document.getElementById('adminStatus').textContent = '⚠️ البيانات فيها خطأ — لم يتم الحفظ';
+    return;
+  }
+  if (persistState()){
+    dirty = false;
+    document.getElementById('adminSave').disabled = true;
+    document.getElementById('adminStatus').textContent = 'تم الحفظ ✓ — التعديلات ظاهرة على الموقع';
+    renderTabs(); renderMenu(); renderVisit();
+  } else {
+    document.getElementById('adminStatus').textContent = '⚠️ تعذر الحفظ — التخزين المحلي ممتلئ أو معطل';
+  }
+}
+document.getElementById('adminSave').addEventListener('click', saveAll);
+
+document.getElementById('copyExportBtn').addEventListener('click', function(){
+  var area = document.getElementById('exportArea');
+  area.select();
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(area.value).then(function(){
+      document.getElementById('adminStatus').textContent = 'تم النسخ ✓';
+    });
+  } else if (document.execCommand) {
+    document.execCommand('copy');
+    document.getElementById('adminStatus').textContent = 'تم النسخ ✓';
+  }
+});
+document.getElementById('downloadExportBtn').addEventListener('click', function(){
+  var blob = new Blob([JSON.stringify(state, null, 2)], { type:'application/json' });
+  var url = URL.createObjectURL(blob);
+  var a = el('a');
+  a.href = url;
+  a.download = 'shahba-rose-data.json';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+});
+document.getElementById('importBtn').addEventListener('click', function(){
+  var status = document.getElementById('adminStatus');
+  var raw = document.getElementById('importArea').value;
+  if (raw.length > 200000){ status.textContent = '⚠️ الملف كبير جداً'; return; }
+  var parsed;
+  try { parsed = JSON.parse(raw); }
+  catch (e){ status.textContent = '⚠️ JSON غير صالح'; return; }
+  if (!parsed || !validateMenu(parsed.menu) || !validateSettings(parsed.settings)){
+    status.textContent = '⚠️ بنية البيانات غير صالحة';
+    return;
+  }
+  state.menu = parsed.menu;
+  state.settings = parsed.settings;
+  activeKey = null;
+  adminCatIndex = 0;
+  markDirty();
+  renderAdmin(); renderTabs(); renderMenu(); renderVisit();
+  status.textContent = 'تم الاستيراد ✓ — لا تنسَ الحفظ';
+});
+document.getElementById('resetBtn').addEventListener('click', function(){
+  state.menu = deepCopy(DEFAULT_MENU);
+  state.settings = deepCopy(DEFAULT_SETTINGS);
+  activeKey = null;
+  adminCatIndex = 0;
+  try { localStorage.removeItem('shahba-data'); } catch (e) {}
+  dirty = false;
+  document.getElementById('adminSave').disabled = true;
+  document.getElementById('adminStatus').textContent = 'تمت الاستعادة للبيانات الافتراضية ✓';
+  renderAdmin(); renderTabs(); renderMenu(); renderVisit();
+});
+
+function renderAdmin(){
+  renderAdminMenu();
+  renderAdminSettings();
+  refreshExport();
+}
+
+/* ============ الإقلاع ============ */
+loadState();
 applyI18n();
 </script>
 </body>
