@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shahba Rose — Syrisches Restaurant in Gelsenkirchen</title>
+<meta name="description" content="Shahba Rose – Orientalische Küche in Gelsenkirchen. Shawarma, Manakish, Pizza, Falafel und mehr. Bahnhofstraße 6, 45879 Gelsenkirchen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0709;
+  --bg2:#150b10;
+  --card:#1b0f14;
+  --gold:#d4a24e;
+  --gold-light:#f0d18a;
+  --rose:#b03052;
+  --rose-light:#e05a7e;
+  --cream:#f5ead8;
+  --muted:#b9a894;
+  --line:rgba(212,162,78,.25);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--cream);
+  font-family:'Outfit',sans-serif;
+  overflow-x:hidden;
+  line-height:1.6;
+}
+::selection{background:var(--rose);color:#fff}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--gold),var(--rose));border-radius:5px}
+
+/* ===== Hero ===== */
+.hero{
+  min-height:100vh;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  perspective:1200px;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(176,48,82,.35), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 100%, rgba(212,162,78,.12), transparent 60%),
+    linear-gradient(180deg,var(--bg2),var(--bg));
+}
+.hero::before{
+  content:"";
+  position:absolute;inset:0;
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, rgba(240,209,138,.6) 50%, transparent 51%),
+    radial-gradient(1px 1px at 70% 20%, rgba(240,209,138,.4) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 40% 70%, rgba(224,90,126,.4) 50%, transparent 51%),
+    radial-gradient(1px 1px at 85% 60%, rgba(245,234,216,.35) 50%, transparent 51%),
+    radial-gradient(1px 1px at 10% 80%, rgba(240,209,138,.4) 50%, transparent 51%);
+  background-size:600px 600px;
+  animation:twinkle 6s ease-in-out infinite alternate;
+}
+@keyframes twinkle{from{opacity:.4}to{opacity:1}}
+
+.hero-inner{position:relative;z-index:3;padding:0 24px;transform-style:preserve-3d;transition:transform .3s ease-out}
+.arabic-title{
+  font-family:'Amiri',serif;
+  font-size:clamp(2.2rem,6vw,4.5rem);
+  color:var(--gold-light);
+  opacity:0;
+  animation:fadeUp 1s .1s forwards;
+  text-shadow:0 0 40px rgba(212,162,78,.4);
+}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:700;
+  font-size:clamp(3.2rem,10vw,7.5rem);
+  letter-spacing:.04em;
+  background:linear-gradient(135deg,var(--gold-light) 10%,var(--gold) 40%,#8a5a20 60%,var(--gold-light) 90%);
+  background-size:200% auto;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:fadeUp 1s .3s forwards,shine 5s linear infinite;
+  line-height:1.1;
+}
+@keyframes shine{to{background-position:200% center}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.hero .tagline{
+  font-size:clamp(1rem,2.2vw,1.35rem);
+  color:var(--muted);
+  max-width:640px;margin:18px auto 0;
+  font-weight:300;
+  opacity:0;animation:fadeUp 1s .5s forwards;
+}
+.hero .tagline b{color:var(--gold-light);font-weight:500}
+.divider{
+  width:180px;height:1px;margin:28px auto;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  position:relative;opacity:0;animation:fadeUp 1s .6s forwards;
+}
+.divider::after{
+  content:"✦";position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  color:var(--gold);background:transparent;font-size:.9rem;
+  padding:0 10px;
+}
+.hero-cta{opacity:0;animation:fadeUp 1s .75s forwards;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:14px 34px;border-radius:60px;
+  font-weight:600;letter-spacing:.06em;text-decoration:none;font-size:.95rem;
+  transition:transform .25s,box-shadow .25s,background .25s;
+  cursor:pointer;
+}
+.btn-gold{
+  background:linear-gradient(135deg,var(--gold-light),var(--gold));
+  color:#241505;
+  box-shadow:0 8px 30px rgba(212,162,78,.35);
+}
+.btn-gold:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 14px 40px rgba(212,162,78,.5)}
+.btn-ghost{
+  border:1px solid var(--line);color:var(--cream);
+  backdrop-filter:blur(6px);background:rgba(255,255,255,.03);
+}
+.btn-ghost:hover{border-color:var(--gold);transform:translateY(-3px)}
+
+/* floating petals */
+.petals{position:absolute;inset:0;z-index:2;pointer-events:none;transform-style:preserve-3d}
+.petal{
+  position:absolute;
+  width:22px;height:22px;
+  background:radial-gradient(circle at 30% 30%,var(--rose-light),var(--rose) 70%);
+  border-radius:100% 0 100% 0;
+  opacity:0;
+  animation:fall linear infinite;
+  filter:drop-shadow(0 0 6px rgba(176,48,82,.5));
+}
+.petal:nth-child(odd){background:radial-gradient(circle at 30% 30%,var(--gold-light),var(--gold) 70%)}
+@keyframes fall{
+  0%{opacity:0;transform:translate3d(0,-40px,0) rotate(0deg)}
+  10%{opacity:.85}
+  100%{opacity:0;transform:translate3d(120px,105vh,-200px) rotate(720deg)}
+}
+.scroll-hint{
+  position:absolute;bottom:30px;left:50%;transform:translateX(-50%);
+  z-index:3;color:var(--muted);font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;
+  animation:bob 2s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,10px)}}
+
+/* ===== Nav ===== */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 5vw;
+  transition:background .4s,padding .4s,box-shadow .4s;
+}
+nav.scrolled{
+  background:rgba(12,7,9,.85);
+  backdrop-filter:blur(14px);
+  padding:12px 5vw;
+  box-shadow:0 4px 30px rgba(0,0,0,.5);
+  border-bottom:1px solid var(--line);
+}
+.logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;font-weight:700;color:var(--gold-light);
+  text-decoration:none;letter-spacing:.05em;
+}
+.logo span{color:var(--rose-light)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{
+  color:var(--cream);text-decoration:none;font-size:.9rem;font-weight:400;
+  letter-spacing:.08em;position:relative;transition:color .3s;
+}
+.nav-links a::after{
+  content:"";position:absolute;left:0;bottom:-6px;width:0;height:1px;
+  background:var(--gold);transition:width .3s;
+}
+.nav-links a:hover{color:var(--gold-light)}
+.nav-links a:hover::after{width:100%}
+@media(max-width:760px){.nav-links{display:none}}
+
+/* ===== Sections ===== */
+section{padding:110px 5vw;position:relative}
+.section-head{text-align:center;margin-bottom:60px}
+.kicker{
+  color:var(--rose-light);letter-spacing:.35em;text-transform:uppercase;
+  font-size:.75rem;font-weight:500;
+}
+.section-head h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.2rem,5vw,3.4rem);
+  color:var(--gold-light);
+  margin-top:10px;
+}
+.section-head p{color:var(--muted);max-width:560px;margin:14px auto 0;font-weight:300}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(50px);transition:opacity .9s cubic-bezier(.2,.7,.3,1),transform .9s cubic-bezier(.2,.7,.3,1)}
+.reveal.visible{opacity:1;transform:none}
+
+/* ===== About ===== */
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
+  max-width:1100px;margin:0 auto;
+}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr}}
+.about-text p{color:var(--muted);font-weight:300;margin-bottom:18px}
+.about-text b{color:var(--gold-light);font-weight:500}
+.stats{display:flex;gap:40px;margin-top:34px;flex-wrap:wrap}
+.stat b{
+  font-family:'Cormorant Garamond',serif;font-size:2.4rem;color:var(--gold);
+  display:block;line-height:1;
+}
+.stat span{color:var(--muted);font-size:.85rem}
+/* 3D rotating medallion */
+.medallion{
+  width:min(340px,80vw);aspect-ratio:1;margin:0 auto;
+  perspective:900px;
+}
+.medallion-inner{
+  width:100%;height:100%;position:relative;
+  transform-style:preserve-3d;
+  animation:spin3d 18s linear infinite;
+}
+@keyframes spin3d{from{transform:rotateX(8deg) rotateY(0)}to{transform:rotateX(8deg) rotateY(360deg)}}
+.medallion-face{
+  position:absolute;inset:0;border-radius:50%;
+  border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  backface-visibility:hidden;
+  background:radial-gradient(circle at 35% 30%,rgba(212,162,78,.12),transparent 65%);
+  box-shadow:inset 0 0 60px rgba(212,162,78,.08);
+}
+.medallion-face.back{transform:rotateY(180deg)}
+.medallion-face .am{
+  font-family:'Amiri',serif;font-size:3.6rem;color:var(--gold-light);
+  text-shadow:0 0 30px rgba(212,162,78,.5);
+}
+.medallion-face .en{
+  font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--rose-light);
+}
+.medallion-ring{
+  position:absolute;inset:-14px;border-radius:50%;
+  border:1px dashed rgba(176,48,82,.4);
+  animation:spinFlat 30s linear infinite;
+}
+@keyframes spinFlat{to{transform:rotate(360deg)}}
+
+/* ===== Menu ===== */
+.menu-tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:50px}
+.tab{
+  padding:10px 26px;border-radius:40px;border:1px solid var(--line);
+  background:transparent;color:var(--muted);cursor:pointer;
+  font-family:'Outfit',sans-serif;font-size:.9rem;font-weight:500;letter-spacing:.04em;
+  transition:all .3s;
+}
+.tab:hover{color:var(--gold-light);border-color:var(--gold);transform:translateY(-2px)}
+.tab.active{
+  background:linear-gradient(135deg,var(--gold-light),var(--gold));
+  color:#241505;border-color:transparent;
+  box-shadow:0 6px 24px rgba(212,162,78,.35);
+}
+.menu-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:22px;max-width:1200px;margin:0 auto;
+  perspective:1400px;
+}
+.dish{
+  background:linear-gradient(160deg,var(--card),#120a0e);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:26px;
+  transform-style:preserve-3d;
+  transition:transform .15s ease-out,box-shadow .3s,border-color .3s;
+  position:relative;overflow:hidden;
+  opacity:0;transform:translateY(30px) rotateX(-6deg);
+  animation:dishIn .7s forwards;
+}
+@keyframes dishIn{to{opacity:1;transform:none}}
+.dish::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(212,162,78,.10),transparent 55%);
+  opacity:0;transition:opacity .3s;pointer-events:none;
+}
+.dish:hover::before{opacity:1}
+.dish:hover{border-color:rgba(212,162,78,.55);box-shadow:0 20px 50px rgba(0,0,0,.55),0 0 0 1px rgba(212,162,78,.15)}
+.dish-top{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.dish h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;color:var(--cream);font-weight:600;
+}
+.dish .num{
+  font-size:.7rem;color:var(--rose-light);letter-spacing:.15em;
+  border:1px solid rgba(176,48,82,.4);border-radius:20px;padding:2px 10px;white-space:nowrap;
+}
+.dish p{color:var(--muted);font-size:.88rem;font-weight:300;margin-top:8px;min-height:1.2em}
+.dish .price{
+  margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;
+}
+.pill{
+  background:rgba(212,162,78,.1);border:1px solid var(--line);
+  color:var(--gold-light);border-radius:30px;padding:5px 16px;
+  font-size:.88rem;font-weight:600;transform:translateZ(30px);
+}
+.pill small{color:var(--muted);font-weight:400;margin-left:6px;font-size:.72rem}
+.menu-note{text-align:center;color:var(--muted);font-size:.82rem;margin-top:36px;font-weight:300}
+.menu-note a{color:var(--gold-light)}
+
+/* ===== Visit ===== */
+.visit-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:24px;max-width:1100px;margin:0 auto;
+}
+.visit-card{
+  background:linear-gradient(160deg,var(--card),#120a0e);
+  border:1px solid var(--line);border-radius:18px;padding:34px;
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+}
+.visit-card:hover{transform:translateY(-8px);border-color:rgba(212,162,78,.55);box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.visit-card .icon{font-size:1.8rem;margin-bottom:14px}
+.visit-card h3{font-family:'Cormorant Garamond',serif;color:var(--gold-light);font-size:1.35rem;margin-bottom:10px}
+.visit-card p,.visit-card li{color:var(--muted);font-size:.92rem;font-weight:300}
+.visit-card ul{list-style:none}
+.visit-card li{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed rgba(212,162,78,.12)}
+.visit-card li:last-child{border:none}
+.visit-card li b{color:var(--cream);font-weight:500}
+.order-links{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.order-links a{
+  color:var(--cream);text-decoration:none;font-size:.92rem;
+  border:1px solid var(--line);border-radius:12px;padding:10px 16px;
+  transition:all .3s;display:flex;justify-content:space-between;align-items:center;
+}
+.order-links a:hover{border-color:var(--gold);color:var(--gold-light);transform:translateX(6px)}
+
+/* parallax band */
+.band{
+  padding:90px 5vw;text-align:center;position:relative;overflow:hidden;
+  background:linear-gradient(180deg,transparent,rgba(176,48,82,.08),transparent);
+}
+.band .big{
+  font-family:'Amiri',serif;font-size:clamp(1.8rem,5vw,3.2rem);
+  color:var(--gold-light);max-width:900px;margin:0 auto;line-height:1.7;
+}
+
+/* footer */
+footer{
+  border-top:1px solid var(--line);
+  padding:44px 5vw;text-align:center;color:var(--muted);font-size:.85rem;font-weight:300;
+}
+footer .f-logo{
+  font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--gold-light);
+  margin-bottom:8px;
+}
+footer a{color:var(--gold-light);text-decoration:none}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a class="logo" href="#top">Shahba <span>Rose</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">Über uns</a></li>
+    <li><a href="#menu">Speisekarte</a></li>
+    <li><a href="#visit">Besuchen</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="petals" id="petals"></div>
+  <div class="hero-inner" id="heroInner">
+    <div class="arabic-title">شهبا روز</div>
+    <h1>Shahba Rose</h1>
+    <div class="divider"></div>
+    <p class="tagline">Orientalische Küche im Herzen von <b>Gelsenkirchen</b> — Shawarma, Manakish, Falafel & mehr. Eine kulinarische Reise, so alt und ehrwürdig wie die arabischen Traditionen selbst.</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#menu">Speisekarte ansehen</a>
+      <a class="btn btn-ghost" href="#visit">Besuchen Sie uns</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Scrollen ↓</div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-head reveal">
+    <div class="kicker">Willkommen · أهلاً وسهلاً</div>
+    <h2>Unter dem Schatten der Rosen</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>Im <b>Shahba Rose</b> in der Gelsenkirchener Altstadt erwartet Sie die orientalische Küche mit all ihren feinen Nuancen — zubereitet mit Hingabe und einem tiefen Verständnis für arabische Gewürze.</p>
+      <p>Vom klassischen <b>Manakish</b> über <b>Shawarma</b> bis zu herzhaften Hauptgerichten, Pizza und Falafel: Bei uns finden Sie die Vielfalt der syrischen und arabischen Küche — zum Genießen im stilvollen Ambiente oder zum Mitnehmen.</p>
+      <p>Unsere Portionen sind großzügig, unsere Preise fair — und unser Team freut sich auf Ihren Besuch.</p>
+      <div class="stats">
+        <div class="stat"><b>100%</b><span>orientalisch</span></div>
+        <div class="stat"><b>90+</b><span>Gerichte</span></div>
+        <div class="stat"><b>8/10</b><span>Gästebewertung</span></div>
+      </div>
+    </div>
+    <div class="medallion reveal">
+      <div class="medallion-ring"></div>
+      <div class="medallion-inner">
+        <div class="medallion-face"><span class="am">🌹 شهبا روز</span></div>
+        <div class="medallion-face back"><span class="en">Shahba Rose</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="section-head reveal">
+    <div class="kicker">Unsere Spezialitäten</div>
+    <h2>Die Speisekarte</h2>
+    <p>Wählen Sie eine Kategorie — alle Preise in Euro, laut aktueller Karte des Restaurants.</p>
+  </div>
+  <div class="menu-tabs" id="tabs"></div>
+  <div class="menu-grid" id="menuGrid"></div>
+  <p class="menu-note">Alle Angaben ohne Gewähr — es gilt die Speisekarte im Restaurant. Online bestellen auf <a href="https://shahbarose.de" target="_blank" rel="noopener">shahbarose.de</a>.</p>
+</section>
+
+<!-- BAND -->
+<div class="band">
+  <p class="big reveal">„Hier, im Schatten der Rosen, entfaltet sich eine kulinarische Reise, so alt und ehrwürdig wie die arabischen Traditionen selbst.“</p>
+</div>
+
+<!-- VISIT -->
+<section id="visit">
+  <div class="section-head reveal">
+    <div class="kicker">Kontakt & Öffnungszeiten</div>
+    <h2>Besuchen Sie uns</h2>
+  </div>
+  <div class="visit-grid">
+    <div class="visit-card reveal">
+      <div class="icon">📍</div>
+      <h3>Adresse</h3>
+      <p>Bahnhofstraße 6<br>45879 Gelsenkirchen<br>Altstadt — Nahverkehr: Station Neumarkt</p>
+    </div>
+    <div class="visit-card reveal">
+      <div class="icon">🕐</div>
+      <h3>Öffnungszeiten</h3>
+      <ul>
+        <li><span>Montag</span><b>09:00 – 23:00</b></li>
+        <li><span>Dienstag – Samstag</span><b>09:00 – 22:00</b></li>
+        <li><span>Sonntag</span><b>09:00 – 22:00</b></li>
+      </ul>
+      <p style="margin-top:10px">Bestellungen täglich ab 13:00 · Abholung ab 11:00</p>
+    </div>
+    <div class="visit-card reveal">
+      <div class="icon">🛵</div>
+      <h3>Online bestellen</h3>
+      <div class="order-links">
+        <a href="https://shahbarose.de" target="_blank" rel="noopener">shahbarose.de <span>→</span></a>
+        <a href="https://www.lieferando.de/speisekarte/shahba-rose-gelsenkirchen" target="_blank" rel="noopener">Lieferando <span>→</span></a>
+        <a href="https://www.ubereats.com/de/store/shahba-rose/PuwAgQilVpK1OPR3pQEBvg" target="_blank" rel="noopener">Uber Eats <span>→</span></a>
+        <a href="https://wolt.com/en/deu/gelsenkirchen/restaurant/shahba-rose-arabisches-restaurant" target="_blank" rel="noopener">Wolt <span>→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-logo">Shahba <span style="color:var(--rose-light)">Rose</span> 🌹</div>
+  <p>Bahnhofstraße 6 · 45879 Gelsenkirchen · <a href="https://shahbarose.de" target="_blank" rel="noopener">shahbarose.de</a></p>
+  <p style="margin-top:10px;opacity:.6">© <span id="year"></span> Shahba Rose — with love from Gelsenkirchen</p>
+</footer>
+
+<script>
+const MENU = {
+  "Shawarma": [
+    {n:"Shawarma Hähnchen",d:"mit Knoblauchsauce und sauren Gurken",p:[["6,00","Normal"]]},
+    {n:"Shawarma Baguette",d:"mit Knoblauchsauce und sauren Gurken",p:[["7,50","Normal"]]},
+    {n:"Shawarma Hähnchen Groß",d:"mit Knoblauchsauce und sauren Gurken",p:[["8,50","Normal"]]},
+    {n:"Shawarma Arabi",d:"mit Knoblauchsauce, Pommes und Salat",p:[["12,00","Normal"]]},
+    {n:"Shawarma Arabi Groß",d:"mit Knoblauchsauce, Pommes und Salat",p:[["16,00","Normal"]]},
+    {n:"Shawarma Extra",d:"mit Gouda-Käse, Champignons, Pommes, Salat",p:[["14,00","Normal"]]},
+    {n:"Shawarma Teller",d:"mit Knoblauchsauce, Pommes, Salat",p:[["15,00","Normal"]]},
+    {n:"Shawarma Box",d:"mit Pommes, Salat und Sauce",p:[["6,00","Klein"],["7,00","Groß"]]},
+    {n:"Familien Shawarma",d:"ca. 0,5 kg mit Salat zum Mitnehmen",p:[["20,00","Normal"]]},
+    {n:"Familien Shawarma Groß",d:"ca. 1 kg mit Salat zum Mitnehmen",p:[["40,00","Normal"]]},
+    {n:"Shawarma Araes",d:"mit Knoblauchsauce und sauren Gurken",p:[["15,00","Normal"]]}
+  ],
+  "Manakish": [
+    {n:"Manakish Shahba Rose",d:"klassisch, mit Champignons",p:[["7,50","Klein"],["9,00","Groß"]]},
+    {n:"Weißkäse",d:"mit Petersilie",p:[["2,00","Normal"]]},
+    {n:"Weißkäse (Käserand)",d:"",p:[["2,50","Normal"]]},
+    {n:"Muhammara Paprikasauce",d:"",p:[["2,00","Normal"]]},
+    {n:"Satar (Thymian)",d:"",p:[["2,00","Normal"]]},
+    {n:"Muhammara & Käse",d:"",p:[["2,50","Normal"]]},
+    {n:"Lahmacun (Hackfleisch)",d:"",p:[["1,50","Normal"]]},
+    {n:"Shish Tawuk",d:"mit Hähnchenstreifen",p:[["2,00","Normal"]]},
+    {n:"Kaschkawal (Gouda)",d:"",p:[["2,00","Normal"]]},
+    {n:"Sanfora",d:"Gouda-Käse mit Knoblauchsauce",p:[["2,50","Normal"]]},
+    {n:"Shish mit Käse",d:"Hähnchenstreifen mit Käse",p:[["2,50","Normal"]]},
+    {n:"Thymian mit Gouda",d:"",p:[["2,50","Normal"]]},
+    {n:"Sucuk mit Käse",d:"",p:[["2,50","Normal"]]},
+    {n:"Oliven",d:"Oliven-Salat",p:[["2,00","Normal"]]},
+    {n:"Oliven mit Käse",d:"",p:[["2,50","Normal"]]},
+    {n:"Sucuk",d:"",p:[["2,00","Normal"]]},
+    {n:"Spinat",d:"",p:[["2,50","Normal"]]},
+    {n:"Salami mit Käse",d:"",p:[["2,50","Normal"]]},
+    {n:"Mogarmache",d:"",p:[["3,50","Normal"]]}
+  ],
+  "Pizza": [
+    {n:"Margarita",d:"",p:[["6,50","28cm"],["8,00","32cm"],["20,00","Party 40×60"]]},
+    {n:"Fanghi",d:"mit frischen Champignons",p:[["7,50","28cm"],["8,50","32cm"],["22,00","Party 40×60"]]},
+    {n:"Salami",d:"",p:[["7,50","28cm"],["9,00","32cm"],["23,00","Party 40×60"]]},
+    {n:"Schinken & Salami",d:"",p:[["7,50","28cm"],["9,50","32cm"],["23,00","Party 40×60"]]},
+    {n:"Quattro Stagioni",d:"Salami, Champignons, Thunfisch, Schinken",p:[["8,50","28cm"],["10,50","32cm"],["25,00","Party 40×60"]]},
+    {n:"Sucuk",d:"",p:[["7,50","28cm"],["9,00","32cm"],["24,00","Party 40×60"]]},
+    {n:"Mozzarella & Tomaten",d:"",p:[["7,50","28cm"],["9,00","32cm"],["24,00","Party 40×60"]]},
+    {n:"Tonno (Thunfisch)",d:"mit/ohne Zwiebeln",p:[["7,50","28cm"],["9,50","32cm"],["24,00","Party 40×60"]]},
+    {n:"Vier Käse",d:"Mozzarella, Gouda, Gorgonzola, Weißkäse",p:[["7,50","28cm"],["9,50","32cm"],["24,00","Party 40×60"]]},
+    {n:"Hawaii",d:"Ananas & Schinken",p:[["7,50","28cm"],["9,50","32cm"],["25,00","Party 40×60"]]},
+    {n:"Vegetaria",d:"Spinat & frische Champignons",p:[["8,50","28cm"],["10,50","32cm"],["27,00","Party 40×60"]]},
+    {n:"Vier Jahreszeiten",d:"Paprika, Champignons, Mais, Oliven, Tomate",p:[["8,00","28cm"],["10,00","32cm"],["26,00","Party 40×60"]]},
+    {n:"Döner-Pizza",d:"",p:[["8,00","28cm"],["10,00","32cm"],["28,00","Party 40×60"]]},
+    {n:"Polo",d:"mit Hähnchenstreifen",p:[["8,00","28cm"],["10,00","32cm"],["27,00","Party 40×60"]]},
+    {n:"Polo Plus",d:"Tomatensauce, Hollandaise, Hähnchen, Brokkoli",p:[["8,50","28cm"],["10,50","32cm"],["29,00","Party 40×60"]]},
+    {n:"Hollandaise",d:"Hähnchenbrust, Champignons, Hollandaise",p:[["8,50","28cm"],["10,50","32cm"],["29,00","Party 40×60"]]},
+    {n:"Extra Belag",d:"",p:[["1,00","28/32cm"],["3,00","Party"]]}
+  ],
+  "Hauptgerichte": [
+    {n:"Shish Tawuk",d:"2 Hähnchenspieße mit Pommes und Salat",p:[["12,00","Klein"],["16,00","Groß"]]},
+    {n:"Halb Grillhähnchen",d:"mit Pommes und Salat",p:[["10,00","Normal"]]},
+    {n:"Halb frittiertes Hähnchen",d:"mit Pommes und Salat",p:[["12,00","Normal"]]},
+    {n:"Zenger",d:"5 Stück scharfe Hähnchenstreifen Frites",p:[["12,50","Klein"],["16,00","Groß"]]},
+    {n:"Crespi",d:"5 Stück Hähnchenstreifen Frites",p:[["12,00","Klein"],["16,00","Groß"]]},
+    {n:"Supreme Art",d:"käsegefüllte Hähnchenteile",p:[["14,00","Klein"],["16,00","Groß"]]},
+    {n:"Cordon Bleu Art",d:"Hähnchenbrust mit Käse & Champignons gefüllt",p:[["15,00","Normal"]]},
+    {n:"Fischfilet",d:"2 Stück mit Pommes und Salat",p:[["13,00","Normal"]]},
+    {n:"Fajita",d:"Hähnchenstreifen, Currysoße, Champignons, Paprika, Mais",p:[["12,50","Normal"]]},
+    {n:"Mexico",d:"Hähnchenstreifen mit Pommes und Salat",p:[["12,50","Normal"]]},
+    {n:"Francisco",d:"Hähnchenstreifen, Sojasoße, Champignons, Mais",p:[["13,50","Normal"]]},
+    {n:"Philadelphia",d:"Rindfleisch (Beef) mit Champignons & Paprika",p:[["16,00","Normal"]]},
+    {n:"Hamburger",d:"2 Stück Rind oder Hähnchen, Pommes, Salat",p:[["12,00","Normal"]]},
+    {n:"Schnitzel Bane",d:"Hähnchenscheiben mit Pommes & Salat",p:[["12,50","Normal"]]},
+    {n:"Schnitzel Milanese",d:"Hähnchenscheibe mit Bechamelsoße",p:[["14,00","Normal"]]},
+    {n:"Streifen Lammfleisch",d:"2 Stück mit Pommes und Salat",p:[["13,00","Normal"]]}
+  ],
+  "Döner": [
+    {n:"Döner Menü",d:"mit Pommes und Getränk",p:[["13,00","Normal"]]},
+    {n:"Döner Box",d:"mit Hähnchenfleisch",p:[["7,50","Normal"]]},
+    {n:"Döner Box Klein",d:"",p:[["7,00","Normal"]]},
+    {n:"Döner Tasche",d:"mit Hähnchenfleisch",p:[["7,00","Normal"]]},
+    {n:"Döner Teller",d:"mit Pommes, Hähnchenfleisch",p:[["14,00","Normal"]]}
+  ],
+  "Falafel": [
+    {n:"Falafel Rolle",d:"mit Salat, Joghurt und Hummus",p:[["5,00","Normal"]]},
+    {n:"Falafel Rolle Groß",d:"mit Salat, Joghurt und Hummus",p:[["7,50","Normal"]]},
+    {n:"Falafel Baguette",d:"",p:[["7,50","Normal"]]},
+    {n:"Falafel Teller",d:"mit Salat, Joghurt und Hummus",p:[["9,00","Normal"]]},
+    {n:"Falafel Arabi Rolle",d:"mit Salat, Joghurt und Hummus",p:[["10,00","Normal"]]},
+    {n:"Falafel Box",d:"5 Stück mit Salat",p:[["6,00","Normal"]]}
+  ]
+};
+
+const tabsEl = document.getElementById('tabs');
+const gridEl = document.getElementById('menuGrid');
+let activeTab = Object.keys(MENU)[0];
+
+function renderTabs(){
+  tabsEl.innerHTML = '';
+  Object.keys(MENU).forEach((k,i)=>{
+    const b = document.createElement('button');
+    b.className = 'tab' + (k===activeTab ? ' active' : '');
+    b.textContent = k;
+    b.onclick = ()=>{ activeTab = k; renderTabs(); renderMenu(); };
+    tabsEl.appendChild(b);
+  });
+}
+
+function renderMenu(){
+  gridEl.innerHTML = '';
+  MENU[activeTab].forEach((d,i)=>{
+    const card = document.createElement('article');
+    card.className = 'dish';
+    card.style.animationDelay = (i*0.05)+'s';
+    const prices = d.p.map(([v,s])=>`<span class="pill">${v} €<small>${s}</small></span>`).join('');
+    card.innerHTML = `
+      <div class="dish-top"><h3>${d.n}</h3></div>
+      <p>${d.d||''}</p>
+      <div class="price">${prices}</div>`;
+    card.addEventListener('mousemove', e=>{
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left)/r.width, y = (e.clientY - r.top)/r.height;
+      card.style.setProperty('--mx', (x*100)+'%');
+      card.style.setProperty('--my', (y*100)+'%');
+      card.style.transform = `rotateY(${(x-0.5)*10}deg) rotateX(${(0.5-y)*10}deg) translateZ(12px)`;
+    });
+    card.addEventListener('mouseleave', ()=>{ card.style.transform = ''; });
+    gridEl.appendChild(card);
+  });
+}
+renderTabs(); renderMenu();
+
+/* petals */
+const petalsEl = document.getElementById('petals');
+for(let i=0;i<18;i++){
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.style.left = (Math.random()*100)+'%';
+  p.style.animationDuration = (7+Math.random()*9)+'s';
+  p.style.animationDelay = (Math.random()*9)+'s';
+  const s = 0.6+Math.random()*0.9;
+  p.style.width = (22*s)+'px'; p.style.height = (22*s)+'px';
+  petalsEl.appendChild(p);
+}
+
+/* hero 3D parallax on mouse */
+const heroInner = document.getElementById('heroInner');
+window.addEventListener('mousemove', e=>{
+  const x = (e.clientX/innerWidth - .5), y = (e.clientY/innerHeight - .5);
+  heroInner.style.transform = `rotateY(${x*6}deg) rotateX(${-y*4}deg) translateZ(0)`;
+});
+
+/* nav scrolled state */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', ()=> nav.classList.toggle('scrolled', scrollY>40));
+
+/* reveal on scroll */
+const io = new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target);} });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
